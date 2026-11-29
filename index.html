@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixIt Campus · Progreso</title>
+<meta name="description" content="Progreso del proyecto intermodular FixIt Campus (2º DAM, curso 2026-2027)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p: #2563EB; --p-osc: #1E3A8A; --p-suave: #DBEAFE;
+  --bien: #16A34A; --bien-suave: #DCFCE7;
+  --ambar: #B45309; --ambar-suave: #FEF3C7;
+  --gris-suave: #F1F5F9;
+  --fondo: #F8FAFC; --superficie: #FFFFFF; --tinta: #0F172A; --texto: #475569; --suave: #64748B; --borde: #E2E8F0;
+  --sombra: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.06);
+  --tit: 'Space Grotesk', 'Work Sans', system-ui, sans-serif;
+  --cuerpo: 'Work Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --p: #60A5FA; --p-osc: #1E3A8A; --p-suave: #172554;
+    --bien: #4ADE80; --bien-suave: #052E16;
+    --ambar: #FBBF24; --ambar-suave: #3A2A06;
+    --gris-suave: #1E293B;
+    --fondo: #0B1120; --superficie: #111827; --tinta: #F1F5F9; --texto: #CBD5E1; --suave: #94A3B8; --borde: #1F2937;
+    --sombra: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --p: #60A5FA; --p-osc: #1E3A8A; --p-suave: #172554;
+  --bien: #4ADE80; --bien-suave: #052E16;
+  --ambar: #FBBF24; --ambar-suave: #3A2A06;
+  --gris-suave: #1E293B;
+  --fondo: #0B1120; --superficie: #111827; --tinta: #F1F5F9; --texto: #CBD5E1; --suave: #94A3B8; --borde: #1F2937;
+  --sombra: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.55 var(--cuerpo); }
+a { color: var(--p); }
+h1, h2, h3 { font-family: var(--tit); margin: 0; line-height: 1.15; letter-spacing: -.01em; }
+.envoltura { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Cabecera */
+header { background: linear-gradient(135deg, #1E3A8A, #2563EB 65%, #3B82F6); color: #fff; padding: 28px 0 56px; position: relative; overflow: hidden; }
+header::after { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -140px; top: -220px; background: rgba(255,255,255,.07); }
+.barra-sup { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; z-index: 1; }
+.marca { display: flex; align-items: center; gap: 12px; font: 700 20px var(--tit); }
+.logo { width: 40px; height: 40px; border-radius: 11px; background: #fff; color: #2563EB; display: grid; place-items: center; font: 700 22px var(--tit); }
+.boton { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 16px; border-radius: 22px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); }
+.boton:hover { background: rgba(255,255,255,.24); }
+.heroe { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; margin-top: 44px; position: relative; z-index: 1; }
+.antetitulo { font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #BFDBFE; }
+header h1 { font-size: clamp(36px, 6vw, 60px); margin: 10px 0 14px; }
+header p { color: #DBEAFE; max-width: 640px; margin: 0; font-size: 18px; }
+.equipo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.equipo span { font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 18px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); }
+.anillo { position: relative; width: 180px; height: 180px; }
+.anillo svg { transform: rotate(-90deg); }
+.anillo .centro { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.anillo b { display: block; font: 700 44px var(--tit); }
+.anillo small { color: #DBEAFE; font-size: 13px; }
+
+/* Resumen */
+.resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -32px; position: relative; z-index: 2; }
+.dato { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 18px 20px; box-shadow: var(--sombra); }
+.dato b { display: block; font: 700 32px var(--tit); color: var(--tinta); font-variant-numeric: tabular-nums; }
+.dato span { font-size: 14px; color: var(--suave); }
+
+section { padding: 56px 0 8px; }
+.cab-seccion { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.cab-seccion h2 { font-size: 28px; }
+.cab-seccion p { margin: 4px 0 0; color: var(--suave); }
+
+/* Filtros */
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+.filtros button { font: 600 14px var(--cuerpo); padding: 7px 14px; border-radius: 18px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; }
+.filtros button[aria-pressed="true"] { background: var(--p); border-color: var(--p); color: #fff; }
+
+/* Aviso de migración */
+.aviso { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: var(--ambar-suave); border: 1px solid var(--borde); border-left: 4px solid var(--ambar); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
+.aviso p { margin: 0; flex: 1; min-width: 240px; color: var(--tinta); }
+
+/* Módulos */
+.modulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.modulo { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 20px 22px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 12px; }
+.modulo .arriba { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.modulo h3 { font-size: 19px; }
+.modulo .asig { font-size: 13px; color: var(--suave); margin-top: 2px; }
+.chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip.hecho { background: var(--bien-suave); color: var(--bien); }
+.chip.curso { background: var(--ambar-suave); color: var(--ambar); }
+.chip.pendiente { background: var(--gris-suave); color: var(--suave); }
+.progreso { height: 8px; border-radius: 4px; background: var(--gris-suave); overflow: hidden; }
+.progreso div { height: 100%; border-radius: 4px; background: var(--p); width: 0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+.modulo.es-hecho .progreso div { background: var(--bien); }
+.pie-prog { display: flex; justify-content: space-between; font-size: 13px; color: var(--suave); }
+.modulo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.modulo li { display: flex; gap: 10px; font-size: 15px; color: var(--texto); }
+.modulo li::before { content: '✓'; flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 2px; background: var(--bien-suave); color: var(--bien); }
+.modulo li.no::before { content: ''; background: transparent; border: 2px solid var(--borde); }
+.modulo li.no { color: var(--suave); }
+.modulo .hito { font-size: 11px; font-weight: 600; color: var(--suave); border: 1px solid var(--borde); border-radius: 8px; padding: 0 6px; margin-left: auto; height: 20px; flex: none; }
+.modulo .enlace { margin-top: auto; font-size: 14px; font-weight: 600; text-decoration: none; }
+.modulo .enlace:hover { text-decoration: underline; }
+
+/* Hitos */
+.hitos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.hito-c { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 20px 22px; box-shadow: var(--sombra); }
+.hito-c.actual { border: 2px solid var(--p); }
+.hito-c h3 { font-size: 20px; margin: 8px 0 4px; }
+.hito-c p { margin: 0; color: var(--texto); font-size: 15px; }
+.hito-c .fecha { font-family: var(--mono); font-size: 13px; color: var(--suave); }
+
+/* Actividad */
+.actividad { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+.panel { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 20px 22px; box-shadow: var(--sombra); min-width: 0; }
+.panel h3 { font-size: 17px; margin-bottom: 4px; }
+.panel .sub { font-size: 13px; color: var(--suave); margin: 0 0 12px; }
+#grafico { position: relative; }
+#grafico svg { width: 100%; height: auto; display: block; overflow: visible; }
+#grafico .eje { font: 11px var(--cuerpo); fill: var(--suave); }
+#grafico .rejilla { stroke: var(--borde); stroke-width: 1; }
+#grafico .barra { fill: var(--p); }
+#grafico .zona:hover + .barra, #grafico .barra.activa { fill: var(--p-osc); }
+#grafico .zona { fill: transparent; cursor: default; }
+.tooltip { position: absolute; pointer-events: none; background: var(--tinta); color: var(--fondo); font-size: 13px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -110%); opacity: 0; transition: opacity .15s; }
+.personas { display: flex; flex-direction: column; gap: 12px; }
+.persona { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; }
+.persona img, .persona .av { width: 36px; height: 36px; border-radius: 50%; background: var(--gris-suave); }
+.persona a { font-weight: 600; text-decoration: none; color: var(--tinta); }
+.persona .n { font-family: var(--mono); font-size: 14px; color: var(--texto); }
+.mini { height: 6px; border-radius: 3px; background: var(--gris-suave); margin-top: 4px; overflow: hidden; }
+.mini div { height: 100%; background: var(--p); border-radius: 3px; }
+.ramas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.ramas span { font: 12px var(--mono); padding: 4px 8px; border-radius: 6px; background: var(--gris-suave); color: var(--texto); }
+
+/* Commits */
+.commits { list-style: none; margin: 0; padding: 0; }
+.commits li { display: grid; grid-template-columns: 90px 1fr auto; gap: 14px; padding: 11px 0; border-top: 1px solid var(--borde); align-items: baseline; }
+.commits li:first-child { border-top: 0; }
+.commits .f { font: 13px var(--mono); color: var(--suave); }
+.commits .m { color: var(--tinta); overflow-wrap: anywhere; }
+.commits .m a { color: inherit; text-decoration: none; }
+.commits .m a:hover { color: var(--p); text-decoration: underline; }
+.commits .tipo { font: 600 11px var(--mono); padding: 2px 6px; border-radius: 5px; margin-right: 8px; background: var(--p-suave); color: var(--p); }
+.commits .tipo.fix, .commits .tipo.hotfix { background: var(--ambar-suave); color: var(--ambar); }
+.commits .tipo.merge { background: var(--bien-suave); color: var(--bien); }
+.commits .a { font-size: 13px; color: var(--suave); }
+.mas { margin-top: 12px; font: 600 14px var(--cuerpo); padding: 8px 14px; border-radius: 18px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; }
+.origen { font-size: 13px; color: var(--suave); }
+.origen .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--bien); margin-right: 6px; }
+.origen.copia .punto { background: var(--ambar); }
+
+footer { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--borde); color: var(--suave); font-size: 14px; }
+footer .envoltura { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+
+/* Segmentos por hito y grupos de tareas */
+.barra-filtros { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.segs { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 10px; }
+.seg-cab { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--suave); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.progreso.lleno div { background: var(--bien); }
+.grupo { margin: 4px 0 -2px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.nota-mod { margin: 0; font-size: 13px; color: var(--ambar); background: var(--ambar-suave); border-radius: 8px; padding: 6px 10px; }
+.vacio { color: var(--suave); }
+.hito-arriba { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hito-c .defensa { font-size: 14px; color: var(--suave); margin: 2px 0 14px; }
+.hito-c .progreso { margin-bottom: 4px; }
+.lista-prod { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lista-prod li { display: flex; gap: 10px; font-size: 15px; color: var(--texto); }
+.lista-prod li::before { content: '✓'; flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 2px; background: var(--bien-suave); color: var(--bien); }
+.lista-prod li.no::before { content: ''; background: transparent; border: 2px solid var(--borde); }
+.lista-prod li.no { color: var(--suave); }
+
+/* Ramas */
+.cab-panel { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; }
+.lista-ramas { display: flex; flex-direction: column; }
+.rama { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--borde); align-items: center; }
+.rama:first-child { border-top: 0; }
+.rama-nom { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rama-nom a { font: 600 14px var(--mono); color: var(--tinta); text-decoration: none; margin-right: 4px; }
+.rama-nom a:hover { color: var(--p); text-decoration: underline; }
+.chip.p { background: var(--p-suave); color: var(--p); }
+.rama-ult { display: flex; flex-direction: column; min-width: 0; }
+.rama-ult .m { color: var(--tinta); overflow-wrap: anywhere; }
+.rama-ult .a { font-size: 13px; color: var(--suave); }
+.rama-tag { font: 11px var(--mono); padding: 2px 6px; border-radius: 5px; margin-left: 8px; background: var(--gris-suave); color: var(--texto); white-space: nowrap; }
+.fusionadas { border-top: 1px solid var(--borde); }
+.fusionadas summary { cursor: pointer; padding: 12px 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--texto); list-style: none; }
+.fusionadas summary::-webkit-details-marker { display: none; }
+.fusionadas summary::after { content: '▾'; margin-left: auto; color: var(--suave); transition: transform .2s; }
+.fusionadas[open] summary::after { transform: rotate(180deg); }
+.fusionadas .rama:first-of-type { border-top: 1px solid var(--borde); }
+.lista-ramas > .rama:first-child { border-top: 0; }
+.selector { font-size: 14px; color: var(--suave); display: flex; align-items: center; gap: 8px; }
+.selector select { font: 14px var(--cuerpo); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--borde); background: var(--superficie); color: var(--tinta); }
+
+@media (max-width: 860px) {
+  .heroe { grid-template-columns: 1fr; }
+  .anillo { width: 150px; height: 150px; }
+  .resumen { grid-template-columns: repeat(2, 1fr); }
+  .hitos, .actividad { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .envoltura { padding: 0 16px; }
+  .commits li { grid-template-columns: 1fr; gap: 2px; }
+  .rama { grid-template-columns: 1fr; gap: 4px; }
+  .barra-sup .boton span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="envoltura">
+    <div class="barra-sup">
+      <div class="marca"><div class="logo">F</div>FixIt Campus</div>
+      <a class="boton" id="enlace-repo" href="#" target="_blank" rel="noopener">GitHub <span>· ver repositorio</span> ↗</a>
+    </div>
+    <div class="heroe">
+      <div>
+        <div class="antetitulo">Proyecto intermodular · 2º DAM · Curso 2026-2027</div>
+        <h1>Progreso del proyecto</h1>
+        <p>Sistema de gestión del mantenimiento del campus: avisos con foto, asignación y seguimiento, facturas de proveedores y analítica de incidencias.</p>
+      </div>
+      <div class="anillo" aria-label="Tareas planificadas completadas">
+        <svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle id="arco" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg>
+        <div class="centro"><div><b id="pct-total">0%</b><small>de las tareas<br>del curso</small></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="envoltura">
+  <div class="resumen">
+    <div class="dato"><b id="d-1t">–</b><span>tareas del 1T hechas</span></div>
+    <div class="dato"><b id="d-prox">–</b><span id="d-prox-txt">para la próxima entrega</span></div>
+    <div class="dato"><b id="d-commits">–</b><span>commits en todas las ramas</span></div>
+    <div class="dato"><b id="d-ultimo">–</b><span>último cambio en GitHub</span></div>
+  </div>
+
+  <section id="hitos">
+    <div class="cab-seccion"><div><h2>Calendario de hitos</h2><p>Fechas de entrega (hasta las 23:59) y de defensa.</p></div></div>
+    <div class="hitos" id="lista-hitos"></div>
+  </section>
+
+  <section id="producto">
+    <div class="cab-seccion"><div><h2>Producto completo</h2><p>Lo mínimo que tiene que existir o funcionar del producto en cada hito.</p></div></div>
+    <div class="hitos" id="lista-producto"></div>
+  </section>
+
+  <section id="modulos">
+    <div class="cab-seccion">
+      <div><h2>Progreso por módulo</h2><p>Entregables de cada módulo en cada hito, según el calendario de entregas.</p></div>
+    </div>
+    <div class="barra-filtros">
+      <div class="filtros" role="group" aria-label="Ver tareas del hito">
+        <button data-h="todos" aria-pressed="true">Todos los hitos</button><button data-h="1T" aria-pressed="false">1T</button><button data-h="2T" aria-pressed="false">2T</button><button data-h="Final" aria-pressed="false">Final</button>
+      </div>
+      <div class="filtros" role="group" aria-label="Tipo de módulo">
+        <button data-t="todos" aria-pressed="true">Todos</button><button data-t="Técnico" aria-pressed="false">Técnicos</button><button data-t="Transversal" aria-pressed="false">Transversal</button><button data-t="Optativo" aria-pressed="false">Optativo</button>
+      </div>
+    </div>
+    <div class="modulos" id="lista-modulos"></div>
+  </section>
+
+  <section id="actividad">
+    <div class="cab-seccion">
+      <div><h2>Actividad en GitHub</h2><p>Se actualiza sola cada vez que se abre la página.</p></div>
+      <span class="origen" id="origen"><span class="punto"></span>Cargando…</span>
+    </div>
+    <div class="actividad">
+      <div class="panel">
+        <h3>Commits por día</h3>
+        <p class="sub" id="sub-grafico">Todas las ramas</p>
+        <div id="grafico"><div class="tooltip" id="tooltip"></div></div>
+      </div>
+      <div class="panel">
+        <h3>Participación</h3>
+        <p class="sub">Commits por cuenta de GitHub, en todas las ramas</p>
+        <div class="personas" id="personas"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="cab-panel"><div><h3>Ramas</h3><p class="sub" id="sub-ramas">Cada rama del repositorio, con su último cambio</p></div></div>
+      <div class="lista-ramas" id="lista-ramas"></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="cab-panel">
+        <div><h3>Últimos cambios</h3><p class="sub">Mensajes de commit</p></div>
+        <label class="selector">Rama <select id="sel-rama"><option value="">Todas las ramas</option></select></label>
+      </div>
+      <ul class="commits" id="commits"></ul>
+      <button class="mas" id="ver-mas">Ver más</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span>FixIt Campus · 2º DAM</span>
+    <span id="actualizado"></span>
+  </div>
+</footer>
+
+<script>
+/* ===================================================================
+   DATOS QUE SE EDITAN A MANO
+   Cada tarea es [texto, hecha (true/false), hito ('1T', '2T' o 'Final')].
+   Cuando terminéis una tarea, cambiad su false por true. El estado de cada
+   módulo, los porcentajes y la cuenta atrás se calculan solos.
+   Fuente: Anexo I · Calendario y entregas (Guía de estructura del proyecto).
+   =================================================================== */
+const REPO = 'Piratemajo/fixIt-campus';
+const RAMA = 'develop';
+// Nombres de Git que corresponden a una cuenta de GitHub (commits hechos sin la cuenta enlazada)
+const ALIAS = { 'Victor': 'Victor5046' };
+
+const HITOS = [
+  { id: '1T', nombre: '1T · Diseño y cimientos', entrega: '2026-11-27', defensa: 'Semana del 30/11 al 4/12/2026' },
+  { id: '2T', nombre: '2T · Primer recorrido completo', entrega: '2027-02-26', defensa: 'Semana del 1 al 5/03/2027' },
+  { id: 'Final', nombre: 'Final · Depósito intermodular', entrega: '2027-04-02', defensa: '20 y 21/05/2027, defensa conjunta' },
+];
+
+const MODULOS = [
+  { nombre: 'Acceso a Datos', tipo: 'Técnico', carpeta: 'backend/src/main/java/com/fixitcampus/accesoDatos', tareas: [
+    ['Script para generar la base de datos', true, '1T'],
+    ['Plantilla Excel generada con Java para rellenar y alimentar la BBDD', true, '1T'],
+    ['Informe en Word de lo que ha ocurrido en la BBDD, generado con Java', true, '1T'],
+    ['Sistema de logs adecuado para poder reproducir un error', true, '1T'],
+    ['Código Jakarta con JPA para la representación completa de la BBDD (Code First)', false, '2T'],
+    ['Consultas adaptadas a JPQL', false, '2T'],
+    ['Ampliación de las entidades con NamedQuery', false, 'Final'],
+    ['Simulación de una BBDD remota con una API REST y sus endpoints', false, 'Final'],
+    ['Cliente que consume la API REST', false, 'Final'],
+  ] },
+  { nombre: 'Programación de Servicios y Procesos', tipo: 'Técnico', carpeta: 'backend/src/main/java/com/fixitcampus/psp', aviso: 'Final: a completar por el profesor/a', tareas: [
+    ['Hilos con Thread, Runnable, lambda y clase anónima', true, '1T'],
+    ['Tarea concurrente: envío de correos en segundo plano', true, '1T'],
+    ['Todos los estados de un hilo', true, '1T'],
+    ['Recurso atómico', true, '1T'],
+    ['ExecutorService con resultado en un Future', true, '1T'],
+    ['Estructura de carpetas y separación de responsabilidades', true, '1T'],
+    ['API REST con Spring Web MVC', false, '2T'],
+    ['Seguridad con Spring Security, JWT y OAuth2', false, '2T'],
+    ['Optional para gestionar los nulos', false, '2T'],
+    ['Patrón DTO entre frontend y backend', false, '2T'],
+    ['Estados de las peticiones bien gestionados', false, '2T'],
+    ['Arquitectura con separación de responsabilidades', false, '2T'],
+  ] },
+  { nombre: 'Desarrollo de Interfaces', tipo: 'Técnico', carpeta: 'design', tareas: [
+    ['Guía de estilo común: colores, tipografía, iconos, botones, errores y estados vacíos', true, '1T'],
+    ['Wireframes, mockups y prototipo navegable web y móvil (Penpot)', true, '1T'],
+    ['Web en React contra la API: login TÉCNICO y ADMIN', false, '2T'],
+    ['Listado de incidencias con filtros y detalle', false, '2T'],
+    ['Cambio de estado (EN CURSO, RESUELTA) reflejado en listado y detalle', false, '2T'],
+    ['Formularios validados con mensajes de error comprensibles', false, '2T'],
+    ['Instrucciones de arranque en el README de web/', false, '2T'],
+    ['Detalle con asignación y comentarios (CU3 completo)', false, 'Final'],
+    ['Panel resumen con gráficos por estado y prioridad', false, 'Final'],
+    ['Pantalla de analítica (CU6) con carga, error y texto alternativo', false, 'Final'],
+    ['Opciones de la interfaz según el rol', false, 'Final'],
+    ['Informe de usabilidad y accesibilidad (1-2 páginas)', false, 'Final'],
+    ['Apartado de interfaces en la memoria final', false, 'Final'],
+  ] },
+  { nombre: 'Programación Multimedia y Dispositivos Móviles', tipo: 'Técnico', carpeta: '', aviso: 'Final: a completar por el profesor/a', tareas: [
+    ['Login y pantallas de comunicar avería, mis avisos y detalle', true, '1T'],
+    ['Foto con cámara o galería, reducida antes de enviarla', true, '1T'],
+    ['«Mis avisos» guardado en local para verlo sin conexión', true, '1T'],
+    ['Probada en emulador y APK incluido', true, '1T'],
+    ['Estructura de carpetas y separación de responsabilidades', true, '1T'],
+    ['Datos simulados sustituidos por el backend real (API REST)', false, '2T'],
+    ['Login real con token guardado de forma segura y sesión caducada', false, '2T'],
+    ['Enviar la avería con foto mostrando enviando, enviado o error', false, '2T'],
+    ['Mis avisos y detalle desde el backend, con la copia local como caché', false, '2T'],
+    ['Corrutinas en la capa de red y datos, con StateFlow', false, '2T'],
+    ['Estados y errores en cada pantalla', false, '2T'],
+    ['Estructura por capas: interfaz, ViewModel, repositorio y fuentes', false, '2T'],
+  ] },
+  { nombre: 'Sistemas de Gestión Empresarial', tipo: 'Técnico', carpeta: 'facturacion', tareas: [
+    ['Documento: cómo se reciben y pagan hoy las facturas y sus problemas', true, '1T'],
+    ['Opción elegida (CRUD en Python u Odoo) y por qué', true, '1T'],
+    ['Tabla con los campos de Proveedor y Factura', true, '1T'],
+    ['CSV con 3 proveedores inventados', true, '1T'],
+    ['Alta, edición y listado de proveedores y facturas', false, '2T'],
+    ['Cálculo automático del IVA (21 %) y del total', false, '2T'],
+    ['Estados de la factura: PENDIENTE, VALIDADA y PAGADA', false, '2T'],
+    ['5 facturas de prueba e instrucciones de puesta en marcha', false, '2T'],
+    ['Vincular facturas solo a incidencias RESUELTAS consultando la API', false, 'Final'],
+    ['Informe de gasto por proveedor y facturas pendientes de pago', false, 'Final'],
+    ['README de arranque, datos de prueba y apartado en la memoria', false, 'Final'],
+  ] },
+  { nombre: 'Ampliación de Python', tipo: 'Optativo', carpeta: 'analytics', tareas: [
+    ['Entorno reproducible: venv, requirements.txt con versiones y README', true, '1T'],
+    ['JSON de ejemplo con al menos 20 incidencias', true, '1T'],
+    ['Función de análisis con anotaciones de tipo y docstrings', true, '1T'],
+    ['Gráfico PNG generado en memoria', true, '1T'],
+    ['Código sin avisos de estilo (PEP 8)', true, '1T'],
+    ['2 funciones nuevas con diccionarios y map, filter o reduce', false, '2T'],
+    ['Pruebas automáticas con pytest y su resultado', false, '2T'],
+    ['Servicio Flask: POST /graficos/{nombre}.png y GET /salud en local', false, '2T'],
+    ['Validación de la entrada con respuesta 400 en JSON', false, '2T'],
+    ['Configuración externa sin secretos y logging', false, 'Final'],
+    ['Servicio integrado con el backend y visible en la web (CU6)', false, 'Final'],
+    ['README con instrucciones de arranque', false, 'Final'],
+    ['Informe de resultados del análisis (1-2 páginas)', false, 'Final'],
+  ] },
+  { nombre: 'Digitalización', tipo: 'Transversal', carpeta: 'docs/digitalizacion', tareas: [
+    ['Proceso de mantenimiento actual y sus problemas', true, '1T'],
+    ['Diagnóstico de madurez «antes» y etapa IT-OT', true, '1T'],
+    ['Al menos 3 tecnologías habilitadoras y su papel', true, '1T'],
+    ['Diagnóstico «después» de FixIt Campus con su etapa IT-OT', false, '2T'],
+    ['Modelo de nube justificado', false, '2T'],
+    ['Hoja de ruta con 3 acciones (una con analítica o IA)', false, '2T'],
+    ['Riesgos y aspectos éticos', false, '2T'],
+    ['Diagrama de flujo de datos (primera versión, IT y OT)', false, '2T'],
+    ['Informe completo de 3-5 páginas', false, 'Final'],
+    ['Diagrama de flujo de datos actualizado con el producto final', false, 'Final'],
+    ['Infografía final compartida con Sostenibilidad', false, 'Final'],
+  ] },
+];
+
+// Lo que tiene que funcionar del producto en cada hito (Anexo I, tabla 2)
+const PRODUCTO = [
+  ['Repositorio con la estructura recomendada y README inicial', true, '1T'],
+  ['Modelo de datos diseñado', true, '1T'],
+  ['Wireframes de la web y prototipo de la app móvil', true, '1T'],
+  ['Análisis inicial de los módulos transversales y del sistema de facturación', true, '1T'],
+  ['Ficheros de datos de prueba: espacios, proveedores e incidencias', false, '2T'],
+  ['Backend que arranca y responde a una petición sencilla (listar espacios)', false, '2T'],
+  ['Login con al menos dos perfiles', false, '2T'],
+  ['Desde el móvil se comunica una avería y se ve en la web', false, '2T'],
+  ['Desde la web se cambia el estado y el cambio se ve en el móvil', false, '2T'],
+  ['Importación del JSON inicial funcionando', false, '2T'],
+  ['Facturación con proveedores y facturas, todavía sin conectar', false, '2T'],
+  ['Todo el alcance obligatorio integrado y probado (CU1 a CU6)', false, 'Final'],
+  ['Prueba de concurrencia, proceso de informe y facturación vinculada', false, 'Final'],
+  ['Documentación completa: README, API, memoria e informes', false, 'Final'],
+];
+
+/* Copia de seguridad: datos de GitHub a fecha de creación de esta página.
+   Se usan solo si la API de GitHub no responde (por ejemplo, por límite de peticiones). */
+const COPIA = {"generado": "2026-11-29T21:38:28.001186+00:00", "commits": [{"sha": "08a15077dd76b8cd5d7bf19cf30131b59e58d28d", "fecha": "2026-11-27T09:31:37+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: Readme PSP"}, {"sha": "2d08766778b1ce0f4e165e2d0ed76aac781f179d", "fecha": "2026-11-26T19:58:50+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: readme main"}, {"sha": "6373b5f07f29c133489fa09eb5139b5a3f8846e0", "fecha": "2026-11-26T19:50:36+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: readme accesodatos"}, {"sha": "cd8ad78d4046203dfc1e73147330bab822af8274", "fecha": "2026-11-26T19:34:21+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: readme python"}, {"sha": "d6688fc55df5e03226b800d2956d779dadab2da3", "fecha": "2026-11-26T19:27:42+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "fix: flake8"}, {"sha": "331e6da1eb4d012d503440511494b140ed248e67", "fecha": "2026-11-26T19:19:30+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "Merge pull request #4 from Piratemajo/feat/python"}, {"sha": "3e9b3314bca0252e828698b5868046bae0e66db2", "fecha": "2026-11-26T19:17:08+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "Merge branch 'develop' into feat/python"}, {"sha": "e4610db407536a5c1bfe647db3cfc936e0031a77", "fecha": "2026-11-26T19:13:14+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: Mejora de grafico"}, {"sha": "a12d216a8a3370bc3dfe46ded449fc5f4342e367", "fecha": "2026-11-26T10:12:09+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: Subida del .penpot"}, {"sha": "936c2dd4c95021fbf748c1f9462a4f1e3fdd998c", "fecha": "2026-11-26T09:55:02+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "fix: target"}, {"sha": "88e02991d3cefc825319207a1e4b37bae928d044", "fecha": "2026-11-26T09:52:47+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "fix: correcion de paquetes"}, {"sha": "a6178fd2ff2a4e0e1a78069f59b349147f617f74", "fecha": "2026-11-26T09:50:59+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: cambios en la carpeta"}, {"sha": "864794cdce72cb5baa13a521739b9ba9c1ccab82", "fecha": "2026-11-26T09:48:08+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "Merge pull request #1 from Piratemajo/feat/database"}, {"sha": "6f265db81a4fee75fb7ea4a5538163d9ea7d9549", "fecha": "2026-11-26T09:47:57+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "Merge pull request #3 from Piratemajo/feat/acceso-datos"}, {"sha": "45f3444e5ccfc9835f3a0c7f85703ffd3a16931e", "fecha": "2026-11-26T09:47:23+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "Merge pull request #2 from Piratemajo/feat/psp"}, {"sha": "3d8c511a26bca8a776ad067dc1089f3455899ace", "fecha": "2026-11-26T09:46:25+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "feat: mejora de seguridad"}, {"sha": "8b2721a0e0dd23a4dfd91b64b841d4ae77a292d5", "fecha": "2026-11-26T09:19:07+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "fix: Errores de ortografia"}, {"sha": "5719ef6b87317454f0e84e92081c17a074ce2610", "fecha": "2026-11-26T09:07:30+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "hotfix: Creación de archivo properties"}, {"sha": "ce805cd510114707c38373670fbbcb7ba35517cd", "fecha": "2026-11-23T10:16:42+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "fix: Error al conectar con la base de datos"}, {"sha": "c2e228441c7dac37459503c1a4911a0b42fb688b", "fecha": "2026-11-23T09:17:30+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "feat: Fin de acceso a datos"}, {"sha": "a5f064fe3484dbbf1e1c1bcb936a46edd43aa1e8", "fecha": "2026-11-20T11:58:33+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "feat: Servicios terminados"}, {"sha": "777c056b943aed1df702960f0dca7086be5809ad", "fecha": "2026-11-17T13:59:58+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "feat: Mejora de excel"}, {"sha": "86031edaa7144650150820ea20f9a5c17215538b", "fecha": "2026-11-17T12:02:11+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "chore: incidencias.json"}, {"sha": "c89b0ec68cf9af0f76aad06ea827e4211a63a54e", "fecha": "2026-11-16T14:15:32+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "feat: preparacion de connection y preparacion excel java"}, {"sha": "94a648831237355b9e0fe239d3bb3bbfad4ac451", "fecha": "2026-11-16T11:49:21+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: Preparacion psp"}, {"sha": "1b100cfb82400a550c7c37d5b7618d95c1c37109", "fecha": "2026-11-15T17:16:47+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "chore: .gitignore"}, {"sha": "883953d9305ba7d724f685a55bf2478cabd47cb1", "fecha": "2026-11-15T17:15:05+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: creacion database"}, {"sha": "cf86268ed47df8f5d46beaa33209af37d5aa0562", "fecha": "2026-11-13T10:59:57+01:00", "autor": "Victor", "avatar": "", "mensaje": "feat: archivos java"}, {"sha": "a317cb483051a5c78006d4dde0df8d93b4256e55", "fecha": "2026-11-13T10:51:04+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "feat: archivos vacios"}, {"sha": "4af3db74b9b7ffd61cdaf5eab54fcb8cc68fb8cb", "fecha": "2026-11-12T09:01:44+01:00", "autor": "Victor5046", "avatar": "https://avatars.githubusercontent.com/Victor5046?v=4", "mensaje": "Update README.md"}, {"sha": "e515fe363a6e19962ff9a59b8a4eee92fb2de782", "fecha": "2026-11-12T08:58:10+01:00", "autor": "Piratemajo", "avatar": "https://avatars.githubusercontent.com/Piratemajo?v=4", "mensaje": "inicial"}], "ramas": {"develop": ["08a15077dd76b8cd5d7bf19cf30131b59e58d28d", "2d08766778b1ce0f4e165e2d0ed76aac781f179d", "6373b5f07f29c133489fa09eb5139b5a3f8846e0", "cd8ad78d4046203dfc1e73147330bab822af8274", "d6688fc55df5e03226b800d2956d779dadab2da3", "331e6da1eb4d012d503440511494b140ed248e67", "3e9b3314bca0252e828698b5868046bae0e66db2", "e4610db407536a5c1bfe647db3cfc936e0031a77", "a12d216a8a3370bc3dfe46ded449fc5f4342e367", "936c2dd4c95021fbf748c1f9462a4f1e3fdd998c", "88e02991d3cefc825319207a1e4b37bae928d044", "a6178fd2ff2a4e0e1a78069f59b349147f617f74", "864794cdce72cb5baa13a521739b9ba9c1ccab82", "6f265db81a4fee75fb7ea4a5538163d9ea7d9549", "45f3444e5ccfc9835f3a0c7f85703ffd3a16931e", "3d8c511a26bca8a776ad067dc1089f3455899ace", "8b2721a0e0dd23a4dfd91b64b841d4ae77a292d5", "5719ef6b87317454f0e84e92081c17a074ce2610", "ce805cd510114707c38373670fbbcb7ba35517cd", "c2e228441c7dac37459503c1a4911a0b42fb688b", "a5f064fe3484dbbf1e1c1bcb936a46edd43aa1e8", "777c056b943aed1df702960f0dca7086be5809ad", "86031edaa7144650150820ea20f9a5c17215538b", "c89b0ec68cf9af0f76aad06ea827e4211a63a54e", "94a648831237355b9e0fe239d3bb3bbfad4ac451", "1b100cfb82400a550c7c37d5b7618d95c1c37109", "883953d9305ba7d724f685a55bf2478cabd47cb1", "cf86268ed47df8f5d46beaa33209af37d5aa0562", "a317cb483051a5c78006d4dde0df8d93b4256e55", "4af3db74b9b7ffd61cdaf5eab54fcb8cc68fb8cb", "e515fe363a6e19962ff9a59b8a4eee92fb2de782"], "feat/acceso-datos": ["3d8c511a26bca8a776ad067dc1089f3455899ace", "8b2721a0e0dd23a4dfd91b64b841d4ae77a292d5", "5719ef6b87317454f0e84e92081c17a074ce2610", "ce805cd510114707c38373670fbbcb7ba35517cd", "c2e228441c7dac37459503c1a4911a0b42fb688b", "a5f064fe3484dbbf1e1c1bcb936a46edd43aa1e8", "777c056b943aed1df702960f0dca7086be5809ad", "c89b0ec68cf9af0f76aad06ea827e4211a63a54e", "cf86268ed47df8f5d46beaa33209af37d5aa0562", "a317cb483051a5c78006d4dde0df8d93b4256e55", "4af3db74b9b7ffd61cdaf5eab54fcb8cc68fb8cb", "e515fe363a6e19962ff9a59b8a4eee92fb2de782"], "feat/database": ["1b100cfb82400a550c7c37d5b7618d95c1c37109", "883953d9305ba7d724f685a55bf2478cabd47cb1", "a317cb483051a5c78006d4dde0df8d93b4256e55", "4af3db74b9b7ffd61cdaf5eab54fcb8cc68fb8cb", "e515fe363a6e19962ff9a59b8a4eee92fb2de782"], "feat/psp": ["94a648831237355b9e0fe239d3bb3bbfad4ac451", "a317cb483051a5c78006d4dde0df8d93b4256e55", "4af3db74b9b7ffd61cdaf5eab54fcb8cc68fb8cb", "e515fe363a6e19962ff9a59b8a4eee92fb2de782"], "feat/python": ["3e9b3314bca0252e828698b5868046bae0e66db2", "e4610db407536a5c1bfe647db3cfc936e0031a77", "a12d216a8a3370bc3dfe46ded449fc5f4342e367", "936c2dd4c95021fbf748c1f9462a4f1e3fdd998c", "88e02991d3cefc825319207a1e4b37bae928d044", "a6178fd2ff2a4e0e1a78069f59b349147f617f74", "864794cdce72cb5baa13a521739b9ba9c1ccab82", "6f265db81a4fee75fb7ea4a5538163d9ea7d9549", "45f3444e5ccfc9835f3a0c7f85703ffd3a16931e", "3d8c511a26bca8a776ad067dc1089f3455899ace", "8b2721a0e0dd23a4dfd91b64b841d4ae77a292d5", "5719ef6b87317454f0e84e92081c17a074ce2610", "ce805cd510114707c38373670fbbcb7ba35517cd", "c2e228441c7dac37459503c1a4911a0b42fb688b", "a5f064fe3484dbbf1e1c1bcb936a46edd43aa1e8", "777c056b943aed1df702960f0dca7086be5809ad", "86031edaa7144650150820ea20f9a5c17215538b", "c89b0ec68cf9af0f76aad06ea827e4211a63a54e", "94a648831237355b9e0fe239d3bb3bbfad4ac451", "1b100cfb82400a550c7c37d5b7618d95c1c37109", "883953d9305ba7d724f685a55bf2478cabd47cb1", "cf86268ed47df8f5d46beaa33209af37d5aa0562", "a317cb483051a5c78006d4dde0df8d93b4256e55", "4af3db74b9b7ffd61cdaf5eab54fcb8cc68fb8cb", "e515fe363a6e19962ff9a59b8a4eee92fb2de782"], "main": ["4af3db74b9b7ffd61cdaf5eab54fcb8cc68fb8cb", "e515fe363a6e19962ff9a59b8a4eee92fb2de782"]}, "prs": 4};
+
+/* ================================================================== */
+const $ = s => document.querySelector(s);
+const ETIQ = { hecho: 'Completado', curso: 'En curso', pendiente: 'Pendiente' };
+const fmt = d => new Date(d).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+const fmtLargo = d => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cuenta = ts => [ts.filter(t => t[1]).length, ts.length];
+const estadoDe = ts => { const [h, n] = cuenta(ts); return h === n ? 'hecho' : h ? 'curso' : 'pendiente'; };
+$('#enlace-repo').href = `https://github.com/${REPO}`;
+
+// Hito actual: el primero cuya entrega no ha pasado
+const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+const dias = f => Math.round((new Date(f + 'T00:00:00') - hoy) / 864e5);
+const actual = HITOS.find(h => dias(h.entrega) >= 0) || HITOS[HITOS.length - 1];
+
+let filtroHito = 'todos', filtroTipo = 'todos';
+function pintarModulos() {
+  const html = MODULOS.filter(m => filtroTipo === 'todos' || m.tipo === filtroTipo).map(m => {
+    const visibles = m.tareas.filter(t => filtroHito === 'todos' || t[2] === filtroHito);
+    if (!visibles.length) return '';
+    const est = estadoDe(m.tareas);
+    const segs = HITOS.map(h => { const ts = m.tareas.filter(t => t[2] === h.id); if (!ts.length) return ''; const [a, n] = cuenta(ts);
+      return `<div class="seg"><div class="seg-cab"><span>${h.id}</span><span>${a}/${n}</span></div><div class="progreso${a === n ? ' lleno' : ''}"><div data-w="${a / n * 100}"></div></div></div>`; }).join('');
+    const grupos = HITOS.map(h => { const ts = visibles.filter(t => t[2] === h.id); if (!ts.length) return '';
+      return `<p class="grupo">${h.id}${h.id === actual.id ? ' · hito actual' : ''}</p><ul>${ts.map(t => `<li class="${t[1] ? '' : 'no'}">${esc(t[0])}</li>`).join('')}</ul>`; }).join('');
+    const enlace = m.carpeta ? `<a class="enlace" href="https://github.com/${REPO}/tree/${RAMA}/${m.carpeta}" target="_blank" rel="noopener">Ver carpeta ${esc(m.carpeta.split('/').pop())} ↗</a>`
+      : m.url ? `<a class="enlace" href="${m.url}" target="_blank" rel="noopener">${esc(m.textoEnlace)} ↗</a>` : '';
+    return `<article class="modulo">
+      <div class="arriba"><div><h3>${esc(m.nombre)}</h3><div class="asig">${esc(m.tipo)}</div></div><span class="chip ${est}">${ETIQ[est]}</span></div>
+      <div class="segs">${segs}</div>
+      ${m.aviso ? `<p class="nota-mod">${esc(m.aviso)}</p>` : ''}
+      ${grupos}
+      ${enlace}
+    </article>`;
+  }).join('');
+  $('#lista-modulos').innerHTML = html || '<p class="vacio">No hay tareas con este filtro.</p>';
+  requestAnimationFrame(() => document.querySelectorAll('#lista-modulos .progreso div').forEach(b => b.style.width = b.dataset.w + '%'));
+}
+document.querySelectorAll('[data-h]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-h]').forEach(x => x.setAttribute('aria-pressed', x === b)); filtroHito = b.dataset.h; pintarModulos();
+});
+document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b)); filtroTipo = b.dataset.t; pintarModulos();
+});
+pintarModulos();
+
+// Hitos con fechas, cuenta atrás y avance de las tareas de cada uno
+const todas = MODULOS.flatMap(m => m.tareas);
+$('#lista-hitos').innerHTML = HITOS.map(h => {
+  const ts = todas.filter(t => t[2] === h.id), [a, n] = cuenta(ts), d = dias(h.entrega);
+  const est = h === actual ? 'curso' : d < 0 ? 'hecho' : 'pendiente';
+  const lema = d < 0 ? 'Entregado' : d === 0 ? 'Se entrega hoy' : `Faltan ${d} días`;
+  return `<div class="hito-c ${h === actual ? 'actual' : ''}">
+    <div class="hito-arriba"><span class="fecha">Entrega: ${fmtLargo(h.entrega)}</span><span class="chip ${est}">${lema}</span></div>
+    <h3>${esc(h.nombre)}</h3>
+    <p class="defensa">Defensa: ${esc(h.defensa)}</p>
+    <div class="progreso${a === n ? ' lleno' : ''}"><div data-w="${a / n * 100}"></div></div>
+    <div class="pie-prog"><span>${a} de ${n} tareas de los módulos</span><span>${Math.round(a / n * 100)}%</span></div>
+  </div>`;
+}).join('');
+
+// Producto completo: lo mínimo que tiene que funcionar en cada hito
+$('#lista-producto').innerHTML = HITOS.map(h => {
+  const ts = PRODUCTO.filter(t => t[2] === h.id), [a, n] = cuenta(ts);
+  return `<div class="hito-c ${h === actual ? 'actual' : ''}"><div class="hito-arriba"><h3>${esc(h.id)}</h3><span class="chip ${estadoDe(ts)}">${a} de ${n}</span></div>
+    <ul class="lista-prod">${ts.map(t => `<li class="${t[1] ? '' : 'no'}">${esc(t[0])}</li>`).join('')}</ul></div>`;
+}).join('');
+requestAnimationFrame(() => document.querySelectorAll('#lista-hitos .progreso div').forEach(b => b.style.width = b.dataset.w + '%'));
+
+// Resumen superior
+const pctTotal = Math.round(todas.filter(t => t[1]).length / todas.length * 100);
+const t1 = todas.filter(t => t[2] === '1T');
+$('#d-1t').textContent = `${t1.filter(t => t[1]).length} / ${t1.length}`;
+const dAct = dias(actual.entrega);
+$('#d-prox').textContent = dAct >= 0 ? `${dAct} días` : '—';
+$('#d-prox-txt').textContent = `para la entrega ${actual.id} (${fmt(actual.entrega + 'T12:00:00')})`;
+requestAnimationFrame(() => {
+  $('#arco').style.strokeDashoffset = 326.7 * (1 - pctTotal / 100);
+  $('#pct-total').textContent = pctTotal + '%';
+});
+
+/* ---------- Actividad de GitHub ---------- */
+async function api(ruta) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}${ruta}`, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function cargarGitHub() {
+  const clave = 'fixit-progreso-v2-' + REPO;
+  try {
+    const guardado = JSON.parse(localStorage.getItem(clave) || 'null');
+    if (guardado && Date.now() - guardado.cuando < 10 * 60 * 1000) return guardado.datos;
+  } catch (e) { /* sin almacenamiento */ }
+  // Todas las ramas y los últimos 100 commits de cada una
+  const [ramasApi, prs] = await Promise.all([api('/branches?per_page=100'), api('/pulls?state=closed&per_page=100')]);
+  const listas = await Promise.all(ramasApi.map(b => api(`/commits?sha=${encodeURIComponent(b.name)}&per_page=100`).then(cs => [b.name, cs])));
+  const porSha = {}, ramas = {};
+  listas.forEach(([nombre, cs]) => {
+    ramas[nombre] = cs.map(c => c.sha);
+    cs.forEach(c => {
+      if (!porSha[c.sha]) porSha[c.sha] = { sha: c.sha, fecha: c.commit.author.date, autor: c.author ? c.author.login : c.commit.author.name,
+        avatar: c.author ? c.author.avatar_url : '', mensaje: c.commit.message.split('\n')[0] };
+    });
+  });
+  const datos = { vivo: true, commits: Object.values(porSha), ramas, prs: prs.filter(p => p.merged_at).length };
+  try { localStorage.setItem(clave, JSON.stringify({ cuando: Date.now(), datos })); } catch (e) { /* sin almacenamiento */ }
+  return datos;
+}
+
+const enlaceRama = n => `https://github.com/${REPO}/tree/${n.split('/').map(encodeURIComponent).join('/')}`;
+
+function pintarGitHub(d) {
+  const o = $('#origen');
+  if (d.vivo) { o.className = 'origen'; o.innerHTML = '<span class="punto"></span>Datos en directo de GitHub'; }
+  else { o.className = 'origen copia'; o.innerHTML = `<span class="punto"></span>GitHub no responde: datos guardados del ${fmt(d.generado)}`; }
+  const porSha = {};
+  d.commits.forEach(c => { porSha[c.sha] = ALIAS[c.autor] ? Object.assign({}, c, { autor: ALIAS[c.autor], avatar: c.avatar || `https://avatars.githubusercontent.com/${ALIAS[c.autor]}?v=4` }) : Object.assign({}, c); porSha[c.sha].ramas = []; });
+  Object.entries(d.ramas).forEach(([n, shas]) => shas.forEach(s => porSha[s] && porSha[s].ramas.push(n)));
+  const cs = Object.values(porSha).sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+  $('#d-commits').textContent = cs.length;
+  $('#d-ultimo').textContent = cs.length ? fmt(cs[0].fecha) : '–';
+  $('#actualizado').textContent = 'Actualizado: ' + new Date().toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+
+  // Participación
+  const porAutor = {};
+  cs.forEach(c => { const k = c.autor; porAutor[k] = porAutor[k] || { n: 0, avatar: c.avatar }; porAutor[k].n++; if (!porAutor[k].avatar) porAutor[k].avatar = c.avatar; });
+  const lista = Object.entries(porAutor).sort((a, b) => b[1].n - a[1].n), max = lista.length ? lista[0][1].n : 1;
+  $('#personas').innerHTML = lista.map(([a, v]) => `<div class="persona">
+      ${v.avatar ? `<img src="${esc(v.avatar)}&s=72" alt="" loading="lazy">` : '<div class="av"></div>'}
+      <div><a href="https://github.com/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(a)}</a><div class="mini"><div style="width:${v.n / max * 100}%"></div></div></div>
+      <span class="n">${v.n}</span></div>`).join('');
+
+  // Ramas: último cambio y commits que todavía no están en develop
+  const base = new Set(d.ramas[RAMA] || []);
+  const finPrimerHito = new Date(HITOS[0].entrega + 'T23:59:59');
+  const infoRamas = Object.entries(d.ramas).map(([n, shas]) => {
+    const propios = n === RAMA ? [] : shas.filter(s => !base.has(s)).map(s => porSha[s]).filter(Boolean);
+    const ultimo = shas.map(s => porSha[s]).filter(Boolean).sort((a, b) => new Date(b.fecha) - new Date(a.fecha))[0];
+    const nueva = propios.length > 0 && propios.every(c => new Date(c.fecha) > finPrimerHito);
+    return { n, propios, ultimo, nueva };
+  }).sort((a, b) => (b.n === RAMA) - (a.n === RAMA) || (b.propios.length > 0) - (a.propios.length > 0) || new Date(b.ultimo ? b.ultimo.fecha : 0) - new Date(a.ultimo ? a.ultimo.fecha : 0));
+  const abiertas = infoRamas.filter(r => r.propios.length).length;
+  $('#sub-ramas').textContent = `${infoRamas.length} ramas · ${abiertas} con cambios sin fusionar en ${RAMA}`;
+  const filaRama = r => {
+    const chips = r.n === RAMA ? '<span class="chip p">Principal</span>'
+      : r.propios.length ? `${r.nueva ? '<span class="chip p">Nueva</span>' : ''}<span class="chip curso">${r.propios.length} commit${r.propios.length === 1 ? '' : 's'} sin fusionar</span>`
+      : `<span class="chip hecho">Todo está en ${RAMA}</span>`;
+    const u = r.ultimo;
+    return `<div class="rama"><div class="rama-nom"><a href="${enlaceRama(r.n)}" target="_blank" rel="noopener">${esc(r.n)}</a>${chips}</div>
+      <div class="rama-ult">${u ? `<span class="m">${esc(u.mensaje)}</span><span class="a">${esc(u.autor)} · ${fmt(u.fecha)}</span>` : ''}</div></div>`;
+  };
+  // Las ramas ya fusionadas van recogidas en un desplegable
+  const visiblesR = infoRamas.filter(r => r.n === RAMA || r.propios.length), fusionadas = infoRamas.filter(r => r.n !== RAMA && !r.propios.length);
+  $('#lista-ramas').innerHTML = visiblesR.map(filaRama).join('') + (fusionadas.length ? `<details class="fusionadas">
+      <summary><span class="chip hecho">Todo está en ${RAMA}</span> ${fusionadas.length} rama${fusionadas.length === 1 ? '' : 's'} ya fusionada${fusionadas.length === 1 ? '' : 's'}</summary>
+      ${fusionadas.map(filaRama).join('')}</details>` : '');
+
+  // Selector de rama para los últimos cambios
+  const sel = $('#sel-rama');
+  sel.innerHTML = '<option value="">Todas las ramas</option>' + infoRamas.map(r => `<option value="${esc(r.n)}">${esc(r.n)}</option>`).join('');
+
+  // Commits
+  let visibles = 10;
+  const pintarCommits = () => {
+    const filtro = sel.value, lc = filtro ? cs.filter(c => c.ramas.includes(filtro)) : cs;
+    $('#commits').innerHTML = lc.slice(0, visibles).map(c => {
+      const m = c.mensaje.match(/^(\w+)(\(.+?\))?:\s*(.*)$/), merge = /^Merge/.test(c.mensaje);
+      const tipo = merge ? 'merge' : (m ? m[1].toLowerCase() : ''), texto = m && !merge ? m[3] : c.mensaje;
+      const fuera = !c.ramas.includes(RAMA) ? `<span class="rama-tag">${esc(c.ramas[0] || '')}</span>` : '';
+      return `<li><span class="f">${fmt(c.fecha)}</span><span class="m">${tipo ? `<span class="tipo ${tipo}">${esc(tipo)}</span>` : ''}<a href="https://github.com/${REPO}/commit/${c.sha}" target="_blank" rel="noopener">${esc(texto)}</a>${fuera}</span><span class="a">${esc(c.autor)}</span></li>`;
+    }).join('');
+    $('#ver-mas').style.display = visibles >= lc.length ? 'none' : '';
+  };
+  $('#ver-mas').onclick = () => { visibles += 15; pintarCommits(); };
+  sel.onchange = () => { visibles = 10; pintarCommits(); };
+  pintarCommits();
+  pintarGrafico(cs);
+}
+
+function pintarGrafico(cs) {
+  if (!cs.length) return;
+  const dia = d => { const x = new Date(d); return new Date(x.getFullYear(), x.getMonth(), x.getDate()); };
+  const ini = dia(cs[cs.length - 1].fecha), fin = dia(cs[0].fecha), dias = [];
+  for (let t = new Date(ini); t <= fin; t.setDate(t.getDate() + 1)) dias.push({ d: new Date(t), n: 0 });
+  cs.forEach(c => { const i = Math.round((dia(c.fecha) - ini) / 864e5); if (dias[i]) dias[i].n++; });
+  $('#sub-grafico').textContent = `Todas las ramas · del ${fmt(ini)} al ${fmt(fin)}`;
+  const W = 640, H = 220, mi = 28, ab = 26, ar = 8, max = Math.max(...dias.map(x => x.n)), paso = Math.max(1, Math.ceil(max / 4));
+  const tope = Math.ceil(max / paso) * paso, ancho = (W - mi) / dias.length, bw = Math.max(3, Math.min(22, ancho * .6));
+  const y = v => ar + (H - ab - ar) * (1 - v / tope);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Commits por día">`;
+  for (let v = 0; v <= tope; v += paso) s += `<line class="rejilla" x1="${mi}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="eje" x="${mi - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  const cadaN = Math.ceil(dias.length / 8);
+  dias.forEach((x, i) => {
+    const cx = mi + ancho * i + ancho / 2, h = y(0) - y(x.n);
+    s += `<rect class="zona" x="${cx - ancho / 2}" y="${ar}" width="${ancho}" height="${H - ab - ar}" data-i="${i}"/>`;
+    if (x.n) s += `<path class="barra" data-b="${i}" d="M${cx - bw / 2},${y(0)} V${y(x.n) + Math.min(4, h)} q0,-${Math.min(4, h)} ${Math.min(4, h)},-${Math.min(4, h)} H${cx + bw / 2 - Math.min(4, h)} q${Math.min(4, h)},0 ${Math.min(4, h)},${Math.min(4, h)} V${y(0)} Z"/>`;
+    if (i % cadaN === 0) s += `<text class="eje" x="${cx}" y="${H - 8}" text-anchor="middle">${fmt(x.d)}</text>`;
+  });
+  s += '</svg>';
+  const g = $('#grafico'), tip = $('#tooltip');
+  g.innerHTML = s; g.appendChild(tip);
+  g.querySelectorAll('.zona').forEach(z => {
+    z.addEventListener('mouseenter', () => {
+      const i = +z.dataset.i, x = dias[i], r = z.getBoundingClientRect(), rg = g.getBoundingClientRect();
+      g.querySelectorAll('.barra').forEach(b => b.classList.toggle('activa', b.dataset.b == i));
+      tip.innerHTML = `<b>${x.n}</b> commit${x.n === 1 ? '' : 's'} · ${x.d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })}`;
+      tip.style.left = (r.left - rg.left + r.width / 2) + 'px';
+      const top = rg.height * (y(x.n) / H); tip.style.top = top + 'px'; tip.style.opacity = 1;
+    });
+    z.addEventListener('mouseleave', () => { tip.style.opacity = 0; g.querySelectorAll('.barra').forEach(b => b.classList.remove('activa')); });
+  });
+}
+
+cargarGitHub().then(pintarGitHub).catch(() => pintarGitHub(Object.assign({ vivo: false }, COPIA)));
+</script>
+</body>
+</html>
