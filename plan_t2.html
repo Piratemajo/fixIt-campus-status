@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FixIt Campus 2T</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* VOICE work: plan del equipo para el 2T, que lo lean profesores y alumnos
+   IDEA el tablero de obra de un proyecto: calendario arriba, la pieza central (la API) y el reparto por módulo
+   PICTURE línea de tiempo a escala real del 05/12 al 26/02, con fases, Navidad y el día de hoy marcado
+   COLOUR blanco, tinta #0F172A, azul FixIt #2563EB, ámbar para Navidad, verde para hecho
+   TYPE Space Grotesk 700 + Work Sans, JetBrains Mono para rutas
+   LAYOUT portátil: título y cuenta atrás arriba, línea de tiempo a todo el ancho, debajo dos columnas; móvil: todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0B1120);--panel:light-dark(#F8FAFC,#111827);--ink:light-dark(#0F172A,#F1F5F9);--sub:light-dark(#475569,#CBD5E1);--muted:light-dark(#64748B,#94A3B8);--line:light-dark(#E2E8F0,#1F2937);--p:light-dark(#2563EB,#60A5FA);--p2:light-dark(#DBEAFE,#172554);--amb:light-dark(#B45309,#FBBF24);--amb2:light-dark(#FEF3C7,#3A2A06);--ok:light-dark(#15803D,#4ADE80);--ok2:light-dark(#DCFCE7,#052E16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk','Work Sans',sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em}
+p{margin:0}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:#1E3A8A;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.marca{display:flex;align-items:center;gap:10px;font:700 17px 'Space Grotesk',sans-serif;margin-bottom:18px;color:#DBEAFE}
+.logo{width:32px;height:32px;border-radius:9px;background:#fff;color:#2563EB;display:grid;place-items:center;font:700 18px 'Space Grotesk',sans-serif}
+.top h1{font-size:clamp(32px,4.6vw,50px)}
+.top p{color:#DBEAFE;margin-top:10px;max-width:640px;font-size:17px}
+.cuenta{text-align:right}
+.top .arranque{margin-top:12px;color:#fff;font-size:16px}
+.top .arranque b{background:#16A34A;border-radius:8px;padding:2px 8px}
+.cuenta b{display:block;font:700 clamp(44px,6vw,68px)/1 'Space Grotesk',sans-serif;white-space:nowrap}
+.cuenta span{color:#BFDBFE;font-size:15px}
+/* Línea de tiempo */
+.linea{background:#1E3A8A;color:#fff;padding-top:8px}
+.tl{position:relative;padding:34px 0 8px}
+.carril{display:flex;gap:4px;height:118px}
+.fase{position:relative;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#2563EB}
+.fase.nav{background:repeating-linear-gradient(135deg,#B45309 0 10px,#92400E 10px 20px)}
+.fase.fin{background:#16A34A}
+.fase b{font:700 16px 'Space Grotesk',sans-serif;line-height:1.15}
+.fase small{font-size:13px;color:#DBEAFE;white-space:nowrap}
+.fase.nav small{color:#FEF3C7}.fase.fin small{color:#DCFCE7}
+.hoy{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.hoy span{position:absolute;top:0;left:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.ejes{display:flex;justify-content:space-between;color:#BFDBFE;font-size:13px;margin-top:8px}
+.nota-tl{color:#BFDBFE;font-size:14px;margin-top:6px}
+/* Secciones */
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:18px}
+.dos{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+/* Checklist del producto */
+.prod{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.prod li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+.prod li:first-child{border-top:0;padding-top:0}
+.caja{width:20px;height:20px;border-radius:6px;border:2px solid var(--muted);margin-top:2px}
+.prod .quien{font-size:12px;font-weight:600;color:var(--p);background:var(--p2);border-radius:10px;padding:2px 8px;white-space:nowrap}
+/* Arquitectura */
+.arq{display:grid;gap:10px}
+.fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nodo{border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:var(--bg)}
+.nodo b{display:block;font:700 16px 'Space Grotesk',sans-serif}
+.nodo span{font-size:14px;color:var(--sub)}
+.nodo.api{background:#2563EB;border-color:#2563EB;color:#fff}.nodo.api span{color:#DBEAFE}
+.nodo.bd{background:var(--p2);border-color:transparent}
+.nodo.kmp{background:#7C3AED;border-color:#7C3AED;color:#fff}.nodo.kmp span{color:#EDE9FE}
+.nodo.aparte{border-style:dashed}
+.flecha{text-align:center;color:var(--p);font-weight:700;font-size:14px}
+/* Endpoints */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.met{font:500 12px 'JetBrains Mono',monospace;padding:2px 6px;border-radius:5px;background:var(--p2);color:var(--p);white-space:nowrap}
+.met.post{background:var(--ok2);color:var(--ok)}.met.patch{background:var(--amb2);color:var(--amb)}
+td code{overflow-wrap:anywhere}
+/* Módulos */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mod header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.mod h3{font-size:18px}
+.mod .fase-t{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.mod ul{margin:0;padding-left:18px;color:var(--sub);font-size:15px;display:flex;flex-direction:column;gap:4px}
+.mod .dep{font-size:13px;color:var(--amb);background:var(--amb2);border-radius:8px;padding:6px 10px;margin-top:auto}
+.arbol{font:13.5px/1.6 'JetBrains Mono',monospace;background:#0F172A;color:#E2E8F0;border-radius:14px;padding:18px 20px;margin:0;white-space:pre}
+.pasos-org{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;color:var(--sub)}
+.pasos-org b{color:var(--ink)}
+.riesgo{margin-top:16px;font-size:15px;color:var(--amb);background:var(--amb2);border-radius:10px;padding:10px 14px}
+/* Tareas con casilla compartida */
+.tarea{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;cursor:pointer}
+.tarea input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:2px 0 0;border:2px solid var(--muted);border-radius:6px;display:grid;place-items:center;cursor:pointer;background:var(--bg)}
+.tarea input:checked{background:var(--ok);border-color:var(--ok)}
+.tarea input:checked::after{content:'';width:10px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.tarea input:disabled{cursor:default;opacity:.55}
+.tarea input:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.tarea.hecha span:first-of-type{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.tag{font-size:12px;font-weight:600;color:var(--p);background:var(--p2);border-radius:10px;padding:2px 8px;white-space:nowrap}
+.barra{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--ok);border-radius:4px;transition:width .4s}
+.top .barra{background:rgba(255,255,255,.2);margin-top:10px}.top .barra i{background:#4ADE80}
+.progreso-top{margin-top:14px;color:#DBEAFE;font-size:15px}
+.estado{font-size:13px;color:#BFDBFE;margin-top:6px}
+.fase{border:0;color:#fff;text-align:left;font:inherit;cursor:pointer;outline-offset:3px;transition:transform .15s}
+.fase:hover{transform:translateY(-2px)}
+.fase[aria-pressed=true]{box-shadow:0 0 0 3px #fff inset}
+.fase .mini{height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:6px}.fase .mini i{display:block;height:100%;background:#fff}
+.ahora{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+.grupo{border-top:2px solid var(--line);padding-top:10px}
+.grupo h3{font-size:15px;color:var(--muted);font-weight:600;font-family:'Work Sans',sans-serif;letter-spacing:0;margin-bottom:2px}
+.cab-fase{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.cab-fase .sub{margin:0}
+.mod .barra{margin-top:2px}
+.mod .cuenta-m{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mod .lista{display:flex;flex-direction:column}
+@media(max-width:800px){.ahora{grid-template-columns:minmax(0,1fr)}}
+/* Roadmap de migración */
+.leyenda{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.est{font-size:12px;font-weight:600;border-radius:10px;padding:2px 9px;white-space:nowrap}
+.est.mant{background:var(--ok2);color:var(--ok)}.est.mig{background:var(--p2);color:var(--p)}.est.rees{background:var(--amb2);color:var(--amb)}
+.ruta{display:flex;flex-direction:column}
+.paso-r{display:grid;grid-template-columns:28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.2fr);gap:10px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.paso-r .tarea{padding:0;grid-template-columns:22px}
+.paso-r .de b,.paso-r .a b{display:block;font:700 15px 'Space Grotesk',sans-serif}
+.paso-r .de span,.paso-r .a span,.paso-r .sigue{font-size:14px;color:var(--sub)}
+.paso-r code{font-size:13px;overflow-wrap:anywhere}
+.paso-r .fl{color:var(--p);font-weight:700;text-align:center;padding-top:2px}
+.paso-r .sigue b{color:var(--ink);font-weight:600}
+.paso-r .est{display:inline-block;margin-top:6px;font-size:12px}
+.ruta-cab{display:grid;grid-template-columns:28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.2fr);gap:10px;font-size:13px;font-weight:600;color:var(--muted);padding-bottom:6px}
+@media(max-width:800px){.paso-r{grid-template-columns:28px minmax(0,1fr)}.paso-r .fl{display:none}.paso-r .a,.paso-r .sigue{grid-column:2}.ruta-cab{display:none}.paso-r .a::before{content:'→ ';color:var(--p);font-weight:700}}
+/* Roadmap */
+.rm{min-width:920px;position:relative}
+.rm-fila{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);min-height:58px}
+.rm-fila:first-child{border-top:0}
+.rm-nom{font:600 14px 'Work Sans',sans-serif;padding-right:12px;color:var(--ink)}
+.rm-nom small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.rm-pista{position:relative;height:100%;min-height:58px}
+.rm-barra{position:absolute;top:8px;bottom:8px;border-radius:8px;padding:4px 8px;color:#fff;font-size:12px;line-height:1.25;overflow:hidden;display:flex;align-items:center}
+.rm-barra span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rm-nav{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--amb) 14%,transparent) 0 8px,transparent 8px 16px);pointer-events:none}
+.rm-hoy{position:absolute;top:0;bottom:0;width:2px;background:var(--mal,#DC2626);pointer-events:none}
+.rm-hoy span{position:absolute;bottom:4px;left:5px;font-size:12px;font-weight:600;color:#DC2626;white-space:nowrap}
+.rm-semanas{position:relative;height:28px}
+.rm-semanas span{position:absolute;top:6px;font-size:12px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.rm-semanas i{position:absolute;top:22px;bottom:-9999px;width:1px;background:var(--line)}
+.rm-hitos .rm-pista{min-height:74px}
+.hito{position:absolute;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;text-align:center}
+.hito i{width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+.hito.ent i{background:#16A34A}
+.hito span{font-size:12px;font-weight:600;color:var(--ink);line-height:1.2}
+.hito span small{display:block;font-weight:400;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.dos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.top .wrap{grid-template-columns:minmax(0,1fr)}.cuenta{text-align:left}
+.carril{flex-direction:column;height:auto}.fase{flex:none!important;min-height:64px}.hoy{display:none}.ejes{display:none}.tl{padding-top:8px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fila{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+</head>
+<body>
+<section class="band top">
+  <div class="wrap">
+    <div>
+      <div class="marca"><div class="logo">F</div>FixIt Campus · 2º DAM</div>
+      <h1>Plan del segundo trimestre</h1>
+      <p>El objetivo del 2T es el primer recorrido completo: una avería se comunica desde el móvil, se ve en la web, se le cambia el estado y el cambio vuelve al móvil.</p>
+    </div>
+    <div class="cuenta"><b id="dias">—</b><span>hasta la entrega del 26/02/2027</span>
+      <div class="progreso-top"><span id="total-txt">0 de 0 tareas hechas</span><div class="barra"><i id="total-barra" style="width:0"></i></div></div>
+      <p class="estado" id="estado">Conectando…</p>
+    </div>
+  </div>
+</section>
+
+<section class="band linea">
+  <div class="wrap">
+    <div class="tl" id="tl">
+      <div class="carril" id="carril" role="group" aria-label="Fases del 2T"></div>
+      <div class="hoy" id="hoy"><span>Hoy</span></div>
+    </div>
+    <div class="ejes" id="ejes"></div>
+    <p class="nota-tl">Pulsa una fase para ver qué toca. Las fechas de Navidad son aproximadas; la defensa del 2T es la semana del 1 al 5/03/2027.</p>
+  </div>
+</section>
+
+<section class="band" id="toca">
+  <div class="wrap">
+    <div class="cab-fase">
+      <div><h2 id="fase-titulo">Qué toca ahora</h2><p class="sub" id="fase-sub"></p></div>
+      <span class="tag" id="fase-cuenta"></span>
+    </div>
+    <div class="ahora" id="ahora"></div>
+  </div>
+</section>
+
+<section class="band" id="migracion" style="padding-top:0">
+  <div class="wrap">
+    <div class="cab-fase">
+      <div><h2>De la 1T al 2T: qué se trae y qué continúa</h2><p class="sub">Todo lo del 1T se aprovecha. Cada fila dice dónde está hoy, dónde va en la nueva estructura y cómo sigue en el 2T.</p></div>
+      <span class="tag" id="mig-cuenta"></span>
+    </div>
+    <div class="leyenda"><span class="est mant">Se mantiene</span><span class="est mig">Se migra</span><span class="est rees">Se rehace</span></div>
+    <div class="ruta" id="ruta"></div>
+  </div>
+</section>
+
+<section class="band" id="roadmap" style="padding-top:0">
+  <div class="wrap">
+    <h2>Roadmap del 2T</h2>
+    <p class="sub">Qué hace cada parte del proyecto, semana a semana, y los hitos que marcan que vamos bien.</p>
+    <div class="scroll"><div class="rm" id="rm"></div></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap dos">
+    <div>
+      <h2>Lo que tiene que funcionar el 26/02</h2>
+      <p class="sub">Producto mínimo del 2T, según el Anexo I.</p>
+      <div id="prod"></div>
+    </div>
+    <div>
+      <h2>Una API y un código compartido</h2>
+      <p class="sub">La API se documenta con OpenAPI y el móvil y la web usan el mismo módulo Kotlin Multiplatform.</p>
+      <div class="arq">
+        <div class="fila">
+          <div class="nodo"><b>androidApp</b><span>Pantallas en Jetpack Compose · PMDM</span></div>
+          <div class="nodo"><b>web</b><span>Pantallas en React · Interfaces</span></div>
+        </div>
+        <div class="flecha">↑ las dos usan ↑</div>
+        <div class="nodo kmp"><b>shared · Kotlin Multiplatform</b><span>Modelos, cliente de la API con Ktor y validaciones, escritos una vez. Para la web se compila a JavaScript.</span></div>
+        <div class="flecha">↓ HTTP con token JWT, según openapi.yaml ↓</div>
+        <div class="nodo api"><b>API REST · Spring Boot</b><span>Spring Web MVC, Security y DTO (PSP) · JPA y JPQL (Acceso a Datos) · documentada con springdoc-openapi</span></div>
+        <div class="flecha">↓ JPA ↓</div>
+        <div class="fila">
+          <div class="nodo bd"><b>PostgreSQL</b><span>La base de datos del 1T, en Docker</span></div>
+          <div class="nodo aparte"><b>Flask · analítica</b><span>Python: gráficos PNG, se conecta en el Final</span></div>
+        </div>
+        <div class="nodo aparte"><b>Odoo · facturación</b><span>Sistemas de Gestión Empresarial: funciona solo, sin conectar todavía</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap dos">
+    <div>
+      <h2>Nueva estructura del repositorio</h2>
+      <p class="sub">Un solo repositorio; Android y web comparten <code>shared/</code>.</p>
+      <div class="scroll"><pre class="arbol">fixit-campus/
+├── backend/        API Spring Boot (PSP y Acceso a Datos), Maven
+├── shared/         Kotlin Multiplatform
+│   ├── commonMain/ modelos, cliente Ktor, validaciones
+│   ├── androidMain/
+│   └── jsMain/     exporta a JavaScript para la web
+├── androidApp/     App Android con Jetpack Compose
+├── web/            Web React (npm), usa shared compilado
+├── analytics/      Python y Flask
+├── facturacion/    Odoo
+├── database/       estructura.sql y Docker
+├── docs/           openapi.yaml, memorias e informes
+└── settings.gradle.kts   une shared y androidApp</pre></div>
+    </div>
+    <div>
+      <h2>Cómo se trabaja</h2>
+      <p class="sub">El orden importa: cada paso desbloquea el siguiente.</p>
+      <ol class="pasos-org">
+        <li><b>La API define el contrato.</b> Al arrancar el backend, springdoc genera <code>openapi.yaml</code>; se guarda en <code>docs/</code>.</li>
+        <li><b>shared/ sigue ese contrato.</b> Los modelos y el cliente Ktor se escriben o generan con OpenAPI Generator a partir de <code>openapi.yaml</code>.</li>
+        <li><b>Android y web solo hacen pantallas.</b> Llaman a <code>shared/</code>; ninguno escribe sus propias peticiones HTTP.</li>
+        <li><b>Si cambia una ruta,</b> se actualiza <code>openapi.yaml</code> y <code>shared/</code>, y las dos apps se enteran a la vez.</li>
+      </ol>
+      <p class="riesgo"><b>Lo delicado:</b> usar <code>shared/</code> desde React (Kotlin/JS con <code>@JsExport</code> y tipos de TypeScript). Si se atasca, plan B: generar un cliente TypeScript desde el mismo <code>openapi.yaml</code> y seguir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Endpoints mínimos</h2>
+    <p class="sub">Propuesta de rutas. springdoc las publica en <code>/swagger-ui.html</code> y en <code>openapi.yaml</code>, y el cliente de <code>shared/</code> se hace a partir de ese fichero.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Método</th><th>Ruta</th><th>Para qué</th><th>Lo usa</th></tr></thead>
+      <tbody id="api"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Qué pide cada módulo</h2>
+    <p class="sub">Entregables del 2T según la guía de estructura del proyecto. Las casillas son las mismas que en «Qué toca».</p>
+    <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">FixIt Campus · Proyecto intermodular 2º DAM · Entrega del 2T: 26/02/2027 a las 23:59</div></footer>
+
+<script>
+{
+const ENTREGA = new Date('2027-02-26T23:59:00');
+const INICIO = new Date('2026-12-05T00:00:00');
+const FASES = [
+  { id: '1', num: 1, nombre: 'Backend, OpenAPI y shared', ini: '2026-12-05', fin: '2026-12-18' },
+  { id: 'N', nombre: 'Navidad', ini: '2026-12-19', fin: '2027-01-07', tipo: 'nav' },
+  { id: '2', num: 2, nombre: 'Incidencias de punta a punta', ini: '2027-01-08', fin: '2027-01-29' },
+  { id: '3', num: 3, nombre: 'Cerrar el recorrido', ini: '2027-01-30', fin: '2027-02-19' },
+  { id: 'E', nombre: 'Prueba y entrega', ini: '2027-02-20', fin: '2027-02-26', tipo: 'fin' },
+];
+// [id, módulo, texto, fase]
+const TAREAS = [
+  ['eq-repo', 'Equipo', 'Reorganizar el repositorio con la nueva estructura', '1'],
+  ['eq-kmp', 'Equipo', 'Crear el proyecto Gradle con shared/ y androidApp/', '1'],
+  ['eq-openapi', 'Equipo', 'Guardar openapi.yaml en docs/', '1'],
+  ['eq-cliente', 'Equipo', 'Cliente de la API en shared/ a partir de openapi.yaml', '2'],
+  ['eq-js', 'Equipo', 'shared/ compilado a JavaScript y usado desde React', '2'],
+  ['eq-prueba', 'Equipo', 'Probar todo en un ordenador limpio', 'E'],
+  ['eq-entrega', 'Equipo', 'Subir la entrega del 2T', 'E'],
+  ['ad-jpa', 'Acceso a Datos', 'Entidades JPA de toda la base de datos (Code First)', '1'],
+  ['ad-jpql', 'Acceso a Datos', 'Consultas pasadas a JPQL', '3'],
+  ['psp-mvc', 'Servicios y Procesos', 'API REST con Spring Web MVC', '1'],
+  ['psp-doc', 'Servicios y Procesos', 'Documentación OpenAPI con springdoc', '1'],
+  ['psp-seg', 'Servicios y Procesos', 'Spring Security con JWT y OAuth2', '1'],
+  ['psp-dto', 'Servicios y Procesos', 'Patrón DTO y Optional para los nulos', '2'],
+  ['psp-est', 'Servicios y Procesos', 'Estados de las peticiones bien gestionados', '2'],
+  ['psp-arq', 'Servicios y Procesos', 'Arquitectura con separación de responsabilidades', '2'],
+  ['di-shared', 'Desarrollo de Interfaces', 'Web en React que usa el paquete JavaScript de shared/', '2'],
+  ['di-login', 'Desarrollo de Interfaces', 'Login TÉCNICO y ADMIN contra la API', '2'],
+  ['di-lista', 'Desarrollo de Interfaces', 'Listado con filtros y detalle', '2'],
+  ['di-estado', 'Desarrollo de Interfaces', 'Cambio de estado reflejado en listado y detalle', '3'],
+  ['di-form', 'Desarrollo de Interfaces', 'Formularios validados con errores claros', '3'],
+  ['di-readme', 'Desarrollo de Interfaces', 'Instrucciones de arranque en el README de web/', '3'],
+  ['pm-compose', 'Multimedia y Móviles', 'Pantallas en Jetpack Compose usando shared/', '2'],
+  ['pm-login', 'Multimedia y Móviles', 'Login real con token guardado de forma segura', '2'],
+  ['pm-foto', 'Multimedia y Móviles', 'Enviar la avería con foto: enviando, enviado o error', '2'],
+  ['pm-avisos', 'Multimedia y Móviles', 'Mis avisos desde la API, con la copia local como caché', '3'],
+  ['pm-capas', 'Multimedia y Móviles', 'Corrutinas y StateFlow; capas interfaz, ViewModel y repositorio', '3'],
+  ['sge-odoo', 'Gestión Empresarial', 'Proveedores y facturas en Odoo', '1'],
+  ['sge-iva', 'Gestión Empresarial', 'IVA (21 %) y total calculados', '3'],
+  ['sge-est', 'Gestión Empresarial', 'Estados PENDIENTE, VALIDADA y PAGADA', '3'],
+  ['sge-5', 'Gestión Empresarial', '5 facturas de prueba e instrucciones', '3'],
+  ['py-func', 'Ampliación de Python', '2 funciones nuevas con diccionarios y map, filter o reduce', '1'],
+  ['py-test', 'Ampliación de Python', 'Pruebas con pytest', '1'],
+  ['py-flask', 'Ampliación de Python', 'Servicio Flask: POST /graficos/{nombre}.png y GET /salud', '2'],
+  ['py-400', 'Ampliación de Python', 'Validación de la entrada con respuesta 400', '2'],
+  ['dg-desp', 'Digitalización', 'Diagnóstico «después» y su etapa IT-OT', 'N'],
+  ['dg-nube', 'Digitalización', 'Modelo de nube justificado', 'N'],
+  ['dg-ruta', 'Digitalización', 'Hoja de ruta con 3 acciones', '3'],
+  ['dg-riesgo', 'Digitalización', 'Riesgos y aspectos éticos', '3'],
+  ['dg-flujo', 'Digitalización', 'Diagrama de flujo de datos IT y OT', '3'],
+];
+const PRODUCTO = [
+  ['pr-datos', 'Producto', 'Ficheros de datos de prueba: espacios, proveedores e incidencias', '1'],
+  ['pr-espacios', 'Producto', 'Backend que arranca y responde a una petición (listar espacios)', '1'],
+  ['pr-login', 'Producto', 'Login con al menos dos perfiles', '1'],
+  ['pr-movil', 'Producto', 'Desde el móvil se comunica una avería y se ve en la web', '2'],
+  ['pr-web', 'Producto', 'Desde la web se cambia el estado y el cambio se ve en el móvil', '3'],
+  ['pr-json', 'Producto', 'Importación del JSON inicial funcionando', '3'],
+  ['pr-fact', 'Producto', 'Facturación con proveedores y facturas, todavía sin conectar', '3'],
+];
+const DEPENDE = {
+  'Equipo': 'Organización del repositorio, común a todos.',
+  'Acceso a Datos': 'Las entidades las usa la API de PSP: hacedlas juntos.',
+  'Servicios y Procesos': 'Es la pieza que necesitan la web y el móvil.',
+  'Desarrollo de Interfaces': 'Necesita shared/ compilado a JavaScript y la API.',
+  'Multimedia y Móviles': 'Necesita shared/ y la API.',
+  'Gestión Empresarial': 'Independiente: se puede avanzar desde ya.',
+  'Ampliación de Python': 'Independiente: se puede avanzar desde ya.',
+  'Digitalización': 'Documento: buen trabajo para Navidad.',
+};
+const API = [
+  ['POST', '/api/auth/login', 'Devuelve el token JWT con el rol', 'Web y móvil'],
+  ['GET', '/api/espacios', 'Lista de espacios', 'Web y móvil'],
+  ['GET', '/api/incidencias?estado=&prioridad=&espacio=', 'Listado con filtros', 'Web'],
+  ['GET', '/api/incidencias/mias', '«Mis avisos» del usuario', 'Móvil'],
+  ['GET', '/api/incidencias/{codigo}', 'Detalle con su historial', 'Web y móvil'],
+  ['POST', '/api/incidencias', 'Nueva avería con foto (multipart)', 'Móvil'],
+  ['PATCH', '/api/incidencias/{codigo}/estado', 'Cambiar a EN_CURSO o RESUELTA', 'Web'],
+  ['POST', '/api/importar', 'Carga el JSON inicial', 'Administración'],
+];
+// Migración de la 1T: [id, desde, ruta actual, hacia, ruta nueva, estado, qué continúa en el 2T, fase]
+const MIGRA = [
+  ['mg-bd', 'Base de datos', 'database/estructura.sql · docker-compose.yml', 'database/', 'Igual, con Docker', 'mant', 'Las <b>entidades JPA</b> se escriben a partir de sus 12 tablas; PostgreSQL sigue en Docker.', '1'],
+  ['mg-props', 'Conexión', 'Properties.properties', 'backend/', 'application.properties de Spring', 'mig', 'Los mismos datos de conexión, ahora los lee <b>Spring Boot</b>.', '1'],
+  ['mg-ad', 'Acceso a Datos (JDBC)', 'backend/…/accesoDatos', 'backend/', 'Repositorios JPA y servicios Spring', 'rees', 'El JDBC pasa a <b>JPA y JPQL</b>. La plantilla Excel y el informe Word se reutilizan como servicios.', '1'],
+  ['mg-logs', 'Logs', 'logback.xml', 'backend/', 'Igual: Spring Boot ya usa Logback', 'mant', 'Se añaden logs de cada <b>petición a la API</b>.', '1'],
+  ['mg-psp', 'Hilos y correos', 'backend/…/psp', 'backend/', 'Servicio de correos de la API', 'mig', '<b>EnviadorCorreos</b> se usa de verdad: al crear una incidencia por la API, el correo se envía en segundo plano.', '2'],
+  ['mg-py', 'Analítica', 'analytics/ (datos, análisis, gráficos)', 'analytics/', 'Igual', 'mant', 'Se le añaden <b>Flask</b> (/graficos y /salud), <b>pytest</b> y 2 funciones nuevas.', '1'],
+  ['mg-json', 'Incidencias de ejemplo', 'analytics/data/incidencias.json', 'data/', 'Datos de prueba del producto', 'mig', 'Base del <b>JSON inicial</b> que importa la API; se añaden espacios y proveedores.', '1'],
+  ['mg-android', 'App Android', 'Proyecto aparte (fuera del repositorio)', 'androidApp/', 'Dentro del proyecto Gradle con shared/', 'mig', 'Las pantallas se quedan; los <b>datos simulados</b> se cambian por la API a través de shared/.', '1'],
+  ['mg-design', 'Diseño Penpot', 'design/ (guía, mockups, prototipo)', 'design/', 'Igual', 'mant', 'Colores y tipografía pasan al <b>tema de Compose</b> y al CSS de la web React.', '2'],
+  ['mg-sge', 'Facturación', 'Documento y CSV de 3 proveedores', 'facturacion/', 'Odoo', 'mig', 'El CSV se <b>importa en Odoo</b>; se crean las facturas con IVA y estados.', '1'],
+  ['mg-docs', 'Digitalización y Sostenibilidad', 'Informes del 1T', 'docs/', 'Igual', 'mant', 'Digitalización sigue con el <b>diagnóstico «después»</b>, la nube y la hoja de ruta.', 'N'],
+];
+// Roadmap: carriles con sus bloques de trabajo [texto, inicio, fin]
+const CARRILES = [
+  { n: 'Equipo', s: 'Estructura', c: '#475569', b: [['Reorganizar el repositorio y proyecto Gradle KMP', '2026-12-05', '2026-12-11'], ['Prueba en ordenador limpio y entrega', '2027-02-20', '2027-02-26']] },
+  { n: 'Backend', s: 'PSP · Acceso a Datos', c: '#2563EB', b: [['Spring Boot y entidades JPA', '2026-12-05', '2026-12-09'], ['Login JWT, /espacios y OpenAPI', '2026-12-10', '2026-12-18'], ['Incidencias: crear con foto, listar y detalle', '2027-01-08', '2027-01-19'], ['DTO, Optional, estados y correos', '2027-01-20', '2027-01-29'], ['Cambio de estado, importar JSON y JPQL', '2027-01-30', '2027-02-12']] },
+  { n: 'shared', s: 'Kotlin Multiplatform', c: '#7C3AED', b: [['Modelos y cliente Ktor desde openapi.yaml', '2027-01-08', '2027-01-19'], ['Compilar a JavaScript para React', '2027-01-20', '2027-01-29']] },
+  { n: 'Android', s: 'PMDM', c: '#0F766E', b: [['Mover la app a androidApp/', '2026-12-09', '2026-12-18'], ['Login real y enviar avería con foto', '2027-01-11', '2027-01-29'], ['Mis avisos con caché, corrutinas y capas', '2027-01-30', '2027-02-19']] },
+  { n: 'Web React', s: 'Interfaces', c: '#DB2777', b: [['Proyecto React y login', '2027-01-08', '2027-01-19'], ['Listado con filtros y detalle', '2027-01-20', '2027-01-29'], ['Cambio de estado, formularios y README', '2027-01-30', '2027-02-19']] },
+  { n: 'Python', s: 'Ampliación', c: '#CA8A04', b: [['2 funciones nuevas y pytest', '2026-12-05', '2026-12-18'], ['Flask: /graficos, /salud y errores 400', '2027-01-08', '2027-01-29']] },
+  { n: 'Odoo', s: 'Gestión Empresarial', c: '#9333EA', b: [['Instalar e importar los 3 proveedores', '2026-12-05', '2026-12-18'], ['Facturas: IVA, estados y 5 de prueba', '2027-01-30', '2027-02-19']] },
+  { n: 'Digitalización', s: 'Transversal', c: '#B45309', b: [['Diagnóstico «después» y modelo de nube', '2026-12-19', '2027-01-07'], ['Hoja de ruta, riesgos y diagrama de datos', '2027-01-30', '2027-02-19']] },
+];
+const HITOS_RM = [
+  ['2026-12-18', 'Hito 1', 'La API responde y hay login'],
+  ['2027-01-29', 'Hito 2', 'Avería del móvil a la web'],
+  ['2027-02-19', 'Hito 3', 'Recorrido completo; entrega el 26/02', 'ent'],
+];
+const ESTADO = { mant: 'Se mantiene', mig: 'Se migra', rees: 'Se rehace' };
+const MIGRA_T = MIGRA.map(m => [m[0], 'Migración de la 1T', 'Traer: ' + m[1] + ' → ' + m[3], m[7]]);
+const TODAS = TAREAS.concat(PRODUCTO, MIGRA_T);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dia = s => new Date(s + 'T00:00:00');
+const fmt = d => d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+const $ = id => document.getElementById(id);
+const hoy = new Date();
+
+let hechas = new Set(), puedeEscribir = false, conectado = false;
+const pendientes = new Set();
+const faseHoy = (FASES.find(f => hoy <= new Date(f.fin + 'T23:59:59')) || FASES[FASES.length - 1]).id;
+let fase = faseHoy;
+try { const g = localStorage.getItem('fixit-t2-fase'); if (g && FASES.some(f => f.id === g)) fase = g; } catch (e) {}
+
+const nombreFase = f => (f.num ? `Fase ${f.num} · ` : '') + f.nombre;
+const casilla = (t, conModulo) => `<label class="tarea${hechas.has(t[0]) ? ' hecha' : ''}"><input type="checkbox" data-id="${t[0]}"${hechas.has(t[0]) ? ' checked' : ''}${puedeEscribir && !pendientes.has(t[0]) ? '' : ' disabled'} aria-label="${esc(t[2])}"><span>${esc(t[2])}</span>${conModulo ? `<span class="tag">${esc(conModulo)}</span>` : ''}</label>`;
+const cuenta = ts => ts.filter(t => hechas.has(t[0])).length;
+
+function pintar() {
+  const h = cuenta(TODAS);
+  $('total-txt').textContent = `${h} de ${TODAS.length} tareas hechas`;
+  $('total-barra').style.width = (h / TODAS.length * 100) + '%';
+  // Línea de tiempo
+  $('carril').innerHTML = FASES.map(f => {
+    const dur = (dia(f.fin) - dia(f.ini)) / 864e5 + 1, ts = TODAS.filter(t => t[3] === f.id), c = cuenta(ts);
+    return `<button class="fase ${f.tipo || ''}" style="flex:${dur} 1 0" data-fase="${f.id}" aria-pressed="${f.id === fase}"><b>${esc(nombreFase(f))}</b><span><small>${fmt(dia(f.ini))} – ${fmt(dia(f.fin))} · ${c}/${ts.length}</small><span class="mini"><i style="width:${ts.length ? c / ts.length * 100 : 0}%"></i></span></span></button>`;
+  }).join('');
+  // Qué toca en la fase elegida
+  const F = FASES.find(f => f.id === fase), ts = TODAS.filter(t => t[3] === fase);
+  $('fase-titulo').textContent = (fase === faseHoy ? (hoy < dia(F.ini) ? 'Lo primero, desde el sábado: ' : 'Qué toca ahora: ') : 'Qué toca en ') + nombreFase(F);
+  $('fase-sub').textContent = `Del ${fmt(dia(F.ini))} al ${fmt(dia(F.fin))}. Marcad cada tarea al terminarla.`;
+  $('fase-cuenta').textContent = `${cuenta(ts)} de ${ts.length} hechas`;
+  const grupos = [...new Set(ts.map(t => t[1]))];
+  $('ahora').innerHTML = grupos.map(g => `<div class="grupo"><h3>${esc(g)}</h3>${ts.filter(t => t[1] === g).map(t => casilla(t)).join('')}</div>`).join('');
+  // Producto
+  $('prod').innerHTML = PRODUCTO.map(t => casilla(t, 'Fase ' + (FASES.find(f => f.id === t[3]).num || ''))).join('');
+  // Roadmap de migración
+  $('mig-cuenta').textContent = `${cuenta(MIGRA_T)} de ${MIGRA.length} traídas`;
+  $('ruta').innerHTML = '<div class="ruta-cab"><span></span><span>Hoy, en la 1T</span><span></span><span>En la nueva estructura</span><span></span><span>Cómo continúa en el 2T</span></div>' + MIGRA.map(m => `<div class="paso-r">${casilla([m[0], '', m[1]]).replace('<span>' + esc(m[1]) + '</span>', '')}<div class="de"><b>${esc(m[1])}</b><span><code>${esc(m[2])}</code></span><br><span class="est ${m[5]}">${ESTADO[m[5]]}</span></div><span class="fl">→</span><div class="a"><b><code>${esc(m[3])}</code></b><span>${esc(m[4])}</span></div><span class="fl">→</span><p class="sigue">${m[6]} <span class="tag">${FASES.find(f => f.id === m[7]).num ? 'Fase ' + FASES.find(f => f.id === m[7]).num : esc(FASES.find(f => f.id === m[7]).nombre)}</span></p></div>`).join('');
+  // Módulos
+  const mods = [...new Set(TAREAS.map(t => t[1]))];
+  $('mods').innerHTML = mods.map(m => {
+    const mt = TAREAS.filter(t => t[1] === m), c = cuenta(mt);
+    const fs = [...new Set(mt.map(t => t[3]))].map(id => FASES.find(f => f.id === id)).map(f => f.num ? 'F' + f.num : f.nombre).join(' · ');
+    return `<article class="mod"><header><h3>${esc(m)}</h3><span class="cuenta-m">${c}/${mt.length}</span></header><div class="barra"><i style="width:${c / mt.length * 100}%"></i></div><div class="lista">${mt.map(t => casilla(t)).join('')}</div><p class="dep">${esc(DEPENDE[m])} <b>${esc(fs)}</b></p></article>`;
+  }).join('');
+}
+
+$('carril').addEventListener('click', e => {
+  const b = e.target.closest('[data-fase]'); if (!b) return;
+  fase = b.dataset.fase;
+  try { localStorage.setItem('fixit-t2-fase', fase); } catch (er) {}
+  pintar();
+});
+
+const dias = Math.max(0, Math.ceil((ENTREGA - hoy) / 864e5));
+$('dias').textContent = dias + ' días';
+const pos = Math.min(1, Math.max(0, (hoy - INICIO) / (ENTREGA - INICIO)));
+$('hoy').style.left = `calc(${pos * 100}% - 1px)`;
+if (pos > .9) $('hoy').querySelector('span').style.cssText = 'left:auto;right:6px';
+$('ejes').innerHTML = ['dic', 'ene', 'feb', '26 feb'].map(m => `<span>${m}</span>`).join('');
+$('api').innerHTML = API.map(a => `<tr><td><span class="met ${a[0].toLowerCase()}">${a[0]}</span></td><td><code>${esc(a[1])}</code></td><td>${esc(a[2])}</td><td>${esc(a[3])}</td></tr>`).join('');
+pintar();
+
+// Roadmap (no depende de las casillas: se dibuja una vez)
+{
+  const A = dia('2026-12-05'), B = new Date('2027-02-27T00:00:00'), T = B - A;
+  const x = d => ((d - A) / T * 100);
+  const sem = []; for (let d = new Date(A); d < B; d.setDate(d.getDate() + 7)) sem.push(new Date(d));
+  const nav = `<div class="rm-nav" style="left:${x(dia('2026-12-19'))}%;width:${x(dia('2027-01-08')) - x(dia('2026-12-19'))}%"></div>`;
+  const hoyL = (hoy >= A && hoy < B) ? `<div class="rm-hoy" style="left:${x(hoy)}%"></div>` : '';
+  const hoyH = (hoy >= A && hoy < B) ? `<div class="rm-hoy" style="left:${x(hoy)}%"><span>Hoy</span></div>` : '';
+  let h = `<div class="rm-fila rm-hitos" style="border-top:0"><div class="rm-nom">Hitos</div><div class="rm-pista">${nav}${hoyH}${HITOS_RM.map(m => `<div class="hito ${m[3] || ''}" style="left:${Math.min(x(dia(m[0])) + 100 / ((B - A) / 864e5), 92)}%"><i></i><span>${esc(m[1])}<small>${esc(m[2])}</small></span></div>`).join('')}</div></div>`;
+  h += CARRILES.map(c => `<div class="rm-fila"><div class="rm-nom">${esc(c.n)}<small>${esc(c.s)}</small></div><div class="rm-pista">${nav}${c.b.map(b => { const i = dia(b[1]), f = new Date(dia(b[2]).getTime() + 864e5); return `<div class="rm-barra" style="left:${x(i)}%;width:calc(${x(f) - x(i)}% - 3px);background:${c.color || c.c}" title="${esc(b[0])} (${fmt(i)} – ${fmt(dia(b[2]))})"><span>${esc(b[0])}</span></div>`; }).join('')}${hoyL}</div></div>`).join('');
+  h += `<div class="rm-fila"><div class="rm-nom"></div><div class="rm-pista rm-semanas" style="min-height:28px">${sem.map(d => `<span style="left:${x(d)}%">${fmt(d)}</span>`).join('')}</div></div>`;
+  $('rm').innerHTML = h;
+}
+
+// Casillas compartidas: colección "hechas", un documento por tarea terminada
+(async () => {
+  const db = window.claude ? await window.claude.use('db') : null;
+  if (!db) {
+    // Fuera de Claude (por ejemplo en GitHub Pages): las casillas se guardan solo en este navegador
+    try { hechas = new Set(JSON.parse(localStorage.getItem('fixit-t2-hechas') || '[]')); } catch (e) {}
+    puedeEscribir = true; pintar();
+    $('estado').textContent = 'Las casillas se guardan solo en este navegador.';
+    document.addEventListener('change', e => {
+      const inp = e.target.closest('input[data-id]'); if (!inp) return;
+      inp.checked ? hechas.add(inp.dataset.id) : hechas.delete(inp.dataset.id);
+      try { localStorage.setItem('fixit-t2-hechas', JSON.stringify([...hechas])); } catch (er) {}
+      pintar();
+    });
+    return;
+  }
+  const user = await window.claude.use('user');
+  const permiso = user ? await user.can('data.write') : null;
+  puedeEscribir = permiso !== false;
+  if (!puedeEscribir) $('estado').textContent = 'Solo lectura: no puedes marcar tareas.';
+  const col = db.collection('hechas');
+  const espera = setTimeout(() => { if (!conectado) $('estado').textContent = 'No se pueden cargar las tareas ahora.'; }, 10000);
+  col.onSnapshot(snap => {
+    hechas = new Set(snap.docs.filter(d => d.exists).map(d => d.id));
+    if (!snap.metadata.fromCache) { conectado = true; clearTimeout(espera); if (puedeEscribir) $('estado').textContent = 'Guardado para todo el equipo.'; }
+    pintar();
+  }, err => { clearTimeout(espera); $('estado').textContent = 'No se pueden cargar las tareas ahora.'; });
+  document.addEventListener('change', async e => {
+    const inp = e.target.closest('input[data-id]'); if (!inp) return;
+    const id = inp.dataset.id; if (pendientes.has(id)) return;
+    pendientes.add(id);
+    const marcar = inp.checked;
+    marcar ? hechas.add(id) : hechas.delete(id); pintar();
+    try {
+      if (marcar) await col.doc(id).set({ hecho: true, cuando: Date.now() });
+      else await col.doc(id).delete();
+    } catch (er) {
+      marcar ? hechas.delete(id) : hechas.add(id);
+      if (er && er.code === 'invalid_argument') { puedeEscribir = false; $('estado').textContent = 'Solo lectura: no puedes marcar tareas.'; }
+      else $('estado').textContent = 'No se ha podido guardar. Inténtalo otra vez.';
+    }
+    pendientes.delete(id); pintar();
+  });
+})();
+}
+</script>
+</body>
+</html>
